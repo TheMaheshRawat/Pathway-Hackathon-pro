@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Companion - Your Ultimate Travel Planning App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="Plan your perfect trip with Travel Companion - the ultimate travel planning app">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <select id="language-select" onchange="changeLanguage()">
+            <option value="en">🇺🇸 English</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+        </select>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span data-translate="app_name">Travel Companion</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link" data-translate="nav_home">Home</a>
+                <a href="#login" class="nav-link" data-translate="nav_login">Login</a>
+                <a href="#trip-details" class="nav-link" data-translate="nav_trip">Trip Details</a>
+                <a href="#transport" class="nav-link" data-translate="nav_transport">Transport</a>
+                <a href="#attractions" class="nav-link" data-translate="nav_attractions">Attractions</a>
+                <a href="#booking" class="nav-link" data-translate="nav_booking">Booking</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 data-translate="hero_title">Plan Your Perfect Trip</h1>
+            <p data-translate="hero_subtitle">Discover amazing destinations, book transport, find attractions, and create unforgettable memories</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('login')" data-translate="hero_get_started">Get Started</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('trip-details')" data-translate="hero_plan_trip">Plan Trip</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="floating-cards">
+                <div class="floating-card">
+                    <i class="fas fa-plane"></i>
+                    <span data-translate="hero_flight">Flights</span>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-hotel"></i>
+                    <span data-translate="hero_hotels">Hotels</span>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span data-translate="hero_attractions">Attractions</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login" class="section login-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-translate="login_title">Welcome Back</h2>
+                <p data-translate="login_subtitle">Sign in to continue planning your perfect trip</p>
+            </div>
+            
+            <div class="login-container">
+                <div class="login-form">
+                    <form class="form" onsubmit="handleLogin(); return false;">
+                        <div class="form-group">
+                            <label for="email" data-translate="login_email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password" data-translate="login_password">Password</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" data-translate="login_signin">Sign In</button>
+                    </form>
+                </div>
+                
+                <div class="divider">
+                    <span data-translate="login_or">or</span>
+                </div>
+                
+                <div class="social-login">
+                    <button class="btn btn-social btn-google" onclick="loginWithGoogle()">
+                        <i class="fab fa-google"></i>
+                        <span data-translate="login_google">Continue with Google</span>
+                    </button>
+                    <button class="btn btn-social btn-facebook" onclick="loginWithFacebook()">
+                        <i class="fab fa-facebook-f"></i>
+                        <span data-translate="login_facebook">Continue with Facebook</span>
+                    </button>
+                    <button class="btn btn-social btn-twitter" onclick="loginWithTwitter()">
+                        <i class="fab fa-twitter"></i>
+                        <span data-translate="login_twitter">Continue with Twitter</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trip Details Section -->
+    <section id="trip-details" class="section trip-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-translate="trip_title">Plan Your Trip</h2>
+                <p data-translate="trip_subtitle">Tell us about your travel preferences and we'll help you plan the perfect journey</p>
+            </div>
+            
+            <div class="trip-form-container">
+                <form class="trip-form" onsubmit="saveTripDetails(); return false;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="country" data-translate="trip_country">Country</label>
+                            <select id="country" required>
+                                <option value="" data-translate="trip_select_country">Select Country</option>
+                                <option value="france">🇫🇷 France</option>
+                                <option value="japan">🇯🇵 Japan</option>
+                                <option value="usa">🇺🇸 United States</option>
+                                <option value="uk">🇬🇧 United Kingdom</option>
+                                <option value="uae">🇦🇪 UAE</option>
+                                <option value="singapore">🇸🇬 Singapore</option>
+                                <option value="thailand">🇹🇭 Thailand</option>
+                                <option value="india">🇮🇳 India</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="destination" data-translate="trip_destination">Destination City</label>
+                            <input type="text" id="destination" placeholder="e.g., Paris, Tokyo, New York" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="start-date" data-translate="trip_start_date">Start Date</label>
+                            <input type="date" id="start-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="end-date" data-translate="trip_end_date">End Date</label>
+                            <input type="date" id="end-date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="budget" data-translate="trip_budget">Budget (USD)</label>
+                            <input type="number" id="budget" placeholder="5000" min="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="travelers" data-translate="trip_travelers">Number of Travelers</label>
+                            <select id="travelers" required>
+                                <option value="1">1 Person</option>
+                                <option value="2">2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4">4 People</option>
+                                <option value="5">5+ People</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="trip-description" data-translate="trip_description">Trip Description</label>
+                        <textarea id="trip-description" placeholder="Tell us about your trip preferences, interests, and any special requirements..." rows="4"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large" data-translate="trip_save">Save Trip Details</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transport Section -->
+    <section id="transport" class="section transport-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-translate="transport_title">Choose Your Transport</h2>
+                <p data-translate="transport_subtitle">Select your preferred mode of transportation</p>
+            </div>
+            
+            <div class="transport-grid">
+                <div class="transport-card" onclick="selectTransport('flight')">
+                    <div class="transport-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3 data-translate="transport_flight">Flight</h3>
+                    <p data-translate="transport_flight_desc">Fast and comfortable air travel</p>
+                    <div class="transport-booking">
+                        <a href="https://www.skyscanner.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span data-translate="transport_book">Book Now</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="transport-card" onclick="selectTransport('train')">
+                    <div class="transport-icon">
+                        <i class="fas fa-train"></i>
+                    </div>
+                    <h3 data-translate="transport_train">Train</h3>
+                    <p data-translate="transport_train_desc">Scenic and eco-friendly rail travel</p>
+                    <div class="transport-booking">
+                        <a href="https://www.raileurope.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span data-translate="transport_book">Book Now</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="transport-card" onclick="selectTransport('bus')">
+                    <div class="transport-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h3 data-translate="transport_bus">Bus</h3>
+                    <p data-translate="transport_bus_desc">Affordable and flexible bus travel</p>
+                    <div class="transport-booking">
+                        <a href="https://www.greyhound.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span data-translate="transport_book">Book Now</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="transport-card" onclick="selectTransport('ship')">
+                    <div class="transport-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <h3 data-translate="transport_ship">Cruise</h3>
+                    <p data-translate="transport_ship_desc">Luxury cruise and ferry services</p>
+                    <div class="transport-booking">
+                        <a href="https://www.cruise.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span data-translate="transport_book">Book Now</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Attractions Section -->
+    <section id="attractions" class="section attractions-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-translate="attractions_title">Discover Amazing Places</h2>
+                <p data-translate="attractions_subtitle">Explore famous attractions, landmarks, and hidden gems</p>
+            </div>
+            
+            <div class="city-selector">
+                <select id="city-select" onchange="loadCityAttractions()">
+                    <option value="" data-translate="attractions_select_city">Select a City</option>
+                    <option value="paris">🇫🇷 Paris, France</option>
+                    <option value="tokyo">🇯🇵 Tokyo, Japan</option>
+                    <option value="newyork">🇺🇸 New York, USA</option>
+                    <option value="london">🇬🇧 London, UK</option>
+                    <option value="dubai">🇦🇪 Dubai, UAE</option>
+                    <option value="singapore">🇸🇬 Singapore</option>
+                    <option value="bangkok">🇹🇭 Bangkok, Thailand</option>
+                    <option value="mumbai">🇮🇳 Mumbai, India</option>
+                </select>
+            </div>
+            
+            <div id="attractions-container" class="attractions-grid">
+                <div class="placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p data-translate="attractions_placeholder">Select a city to view attractions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="section booking-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-translate="booking_title">Complete Your Trip</h2>
+                <p data-translate="booking_subtitle">Book hotels, cabs, and other services for your perfect journey</p>
+            </div>
+            
+            <div class="booking-grid">
+                <div class="booking-card">
+                    <div class="booking-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3 data-translate="booking_hotels">Hotels</h3>
+                    <p data-translate="booking_hotels_desc">Find and book the perfect accommodation</p>
+                    <div class="booking-links">
+                        <a href="https://www.booking.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Booking.com</span>
+                        </a>
+                        <a href="https://www.agoda.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Agoda</span>
+                        </a>
+                        <a href="https://www.hotels.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Hotels.com</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="booking-card">
+                    <div class="booking-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3 data-translate="booking_cabs">Cab Services</h3>
+                    <p data-translate="booking_cabs_desc">Book rides and transportation</p>
+                    <div class="booking-links">
+                        <a href="https://www.uber.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Uber</span>
+                        </a>
+                        <a href="https://www.lyft.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Lyft</span>
+                        </a>
+                        <a href="https://www.grab.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Grab</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="booking-card">
+                    <div class="booking-icon">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <h3 data-translate="booking_maps">Maps & Navigation</h3>
+                    <p data-translate="booking_maps_desc">Navigate and explore your destination</p>
+                    <div class="booking-links">
+                        <a href="https://maps.google.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Google Maps</span>
+                        </a>
+                        <a href="https://www.waze.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Waze</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="booking-card">
+                    <div class="booking-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h3 data-translate="booking_weather">Weather</h3>
+                    <p data-translate="booking_weather_desc">Check weather conditions</p>
+                    <div class="booking-links">
+                        <a href="https://weather.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Weather.com</span>
+                        </a>
+                        <a href="https://www.accuweather.com" target="_blank" class="booking-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>AccuWeather</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-translate="footer_company">Company</h3>
+                    <ul>
+                        <li><a href="#" data-translate="footer_about">About Us</a></li>
+                        <li><a href="#" data-translate="footer_contact">Contact</a></li>
+                        <li><a href="#" data-translate="footer_careers">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="footer_support">Support</h3>
+                    <ul>
+                        <li><a href="#" data-translate="footer_help">Help Center</a></li>
+                        <li><a href="#" data-translate="footer_faq">FAQ</a></li>
+                        <li><a href="#" data-translate="footer_privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="footer_connect">Connect</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Travel Companion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
